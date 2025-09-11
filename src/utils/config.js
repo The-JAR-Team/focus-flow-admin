@@ -2,7 +2,10 @@
  * Application configuration settings
  */
 const config = {
-  baseURL: 'https://focus-flow-server-465005663226.me-west1.run.app',
+
+  //baseURL: 'https://focus-flow-server-465005663226.me-west1.run.app',
+   baseURL: 'https://focus-flow-server-465005663226.me-west1.run.app/api',
+
   debugMode: false,  apiEndpoints: {
     login: '/login',
     logout: '/logout',
