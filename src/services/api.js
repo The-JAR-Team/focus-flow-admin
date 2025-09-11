@@ -92,7 +92,8 @@ export const executeSqlQuery = async (query, type = 'html') => {
  */
 export const fetchHealthStatus = async () => {
   try {
-    const response = await api.get(config.apiEndpoints.health);
+    //const response = await api.get(config.apiEndpoints.health);
+    const response = await axios.get('https://focus-flow-server-465005663226.me-west1.run.app/health');
     return response.data;
   } catch (error) {
     console.error('Error fetching health status:', error);
