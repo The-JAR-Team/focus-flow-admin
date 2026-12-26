@@ -2,14 +2,24 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-        <link rel="icon" type="image/png" href="public/favi.png" />
-
+    <link rel="icon" type="image/png" href="%BASE_URL%favi.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Admin dashboard for Focus Flow project with data management and system monitoring tools" />
-    <meta name="keywords" content="admin, dashboard, focus flow, data management" />
-    <meta name="author" content="Focus Flow Team" />
-    <meta name="theme-color" content="#4a90e2" />
-    <title>Focus Flow Admin Dashboard</title>
+    <meta name="description" content="Users, sessions and data of Focus Flow" />
+    <meta name="robots" content="noindex" />
+    <title>Focus Flow Admin</title>
+    <script id="theme">
+      // Set the theme before anything is painted. src/hooks/useTheme.js takes over from here.
+      (function () {
+        var choice;
+        try {
+          choice = JSON.parse(localStorage.getItem('focusflow-admin:settings')).theme;
+        } catch (e) { /* nothing saved yet */ }
+        if (choice !== 'light' && choice !== 'dark') {
+          choice = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = choice;
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
