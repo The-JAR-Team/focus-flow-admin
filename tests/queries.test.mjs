@@ -19,6 +19,11 @@ test('a query is never built from something that is not an id', () => {
   assert.throws(() => sessionsQuery({ userId: attack }), RangeError);
 });
 
+test('only a query that may change data says so', () => {
+  assert.deepEqual(queries.queryBody('SELECT 1', false), { query: 'SET TRANSACTION READ ONLY;\nSELECT 1', allow_changes: false });
+  assert.deepEqual(queries.queryBody('DELETE FROM x', true), { query: 'DELETE FROM x', allow_changes: true });
+});
+
 test('a search stays inside its quotes', () => {
   const sql = usersQuery({ search: "O'Brien'; DELETE FROM \"User\" --" });
   assert.ok(sql.includes("ILIKE '%O''Brien''; DELETE FROM \"User\" --%'"));

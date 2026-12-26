@@ -3,6 +3,15 @@
 
 export const PAGE_SIZE = 100;
 
+/**
+ * What the server gets. It refuses changes unless `allow_changes` is set.
+ * Versions before that flag ran anything, so there the query itself says it.
+ */
+export const queryBody = (sql, canChange) => ({
+  query: canChange ? sql : `SET TRANSACTION READ ONLY;\n${sql}`,
+  allow_changes: canChange,
+});
+
 /** Text as an SQL value. */
 const quote = (text) => `'${text.replaceAll("'", "''")}'`;
 

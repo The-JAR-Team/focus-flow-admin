@@ -1,3 +1,4 @@
+import { queryBody } from '../lib/queries';
 import { request } from './http';
 
 const TIMEOUT_MS = 60000;
@@ -19,8 +20,8 @@ const parseTable = (html) => {
  * changes unless `canChange` is set, whatever the query says.
  */
 export const runQuery = async (sql, { canChange = false } = {}) => {
-  const query = canChange ? sql : `SET TRANSACTION READ ONLY;\n${sql}`;
-  return parseTable(await request('POST', '/debug/sql?type=html', { body: { query }, asText: true, timeoutMs: TIMEOUT_MS }));
+  const body = queryBody(sql, canChange);
+  return parseTable(await request('POST', '/debug/sql?type=html', { body, asText: true, timeoutMs: TIMEOUT_MS }));
 };
 
 export const fetchHealth = () => request('GET', '/health');
